@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lá Thư Dễ Thương 💌</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500&family=Pacifico&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(180deg, #ffeaf4, #fff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Quicksand', sans-serif;
+      overflow: hidden;
+    }
+
+    .password-container {
+      text-align: center;
+      background: #fff0f6;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 6px 15px rgba(255, 182, 193, 0.4);
+      animation: fadeIn 1s ease;
+      position: relative;
+      z-index: 5;
+    }
+
+    .password-container h2 {
+      font-family: 'Pacifico', cursive;
+      color: #ff7fa5;
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+
+    input {
+      padding: 10px 20px;
+      border: 2px solid #ffb6c1;
+      border-radius: 20px;
+      outline: none;
+      font-size: 16px;
+      text-align: center;
+      background: #fff;
+      color: #ff7fa5;
+    }
+
+    button {
+      background: #ffb6c1;
+      border: none;
+      color: white;
+      font-size: 16px;
+      padding: 10px 20px;
+      margin-left: 10px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ff99b7;
+    }
+
+    .message {
+      margin-top: 15px;
+      font-family: 'Pacifico', cursive;
+      font-size: 22px;
+      color: #ff7fa5;
+      opacity: 0;
+      transform: scale(0.5);
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) scale(0.5);
+      z-index: 10;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .message-box {
+      background: #fff;
+      border: 3px dashed #ff99b7;
+      border-radius: 15px;
+      padding: 15px 25px;
+      display: inline-block;
+      box-shadow: 0 4px 10px rgba(255, 182, 193, 0.4);
+    }
+
+    .popUpFly {
+      animation: popUpFly 2s ease forwards;
+    }
+
+    @keyframes popUpFly {
+      0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+      30% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+      60% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+      90% { transform: translate(-50%, -120%) rotate(-10deg); opacity: 1; }
+      100% { transform: translate(-50%, -250%) rotate(15deg); opacity: 0; }
+    }
+
+    .envelope-container {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 5;
+    }
+
+    .envelope {
+      position: relative;
+      width: 380px;
+      height: 250px;
+      background: #ffcce0;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(255, 182, 193, 0.5);
+      cursor: pointer;
+      transition: transform 0.5s ease;
+    }
+
+    .envelope:hover {
+      transform: scale(1.05);
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background: #ffb6c1;
+      border-top-left-radius: 15px;
+      border-top-right-radius: 15px;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transition: transform 0.6s ease;
+      transform-origin: top;
+    }
+
+    .title {
+      margin-top: 20px;
+      font-family: 'Pacifico', cursive;
+      color: #ff7fa5;
+      font-size: 22px;
+      text-shadow: 0 1px 2px rgba(255, 192, 203, 0.4);
+      text-align: center;
+    }
+
+    .envelope.open {
+      animation: flyUp 1s ease forwards;
+    }
+
+    @keyframes flyUp {
+      0% { transform: scale(1) translateY(0); }
+      50% { transform: scale(1.1) translateY(-50px); }
+      100% { transform: scale(6) translateY(-10px); opacity: 0; }
+    }
+
+    .letter-full {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #fffafc;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px 20px;
+      box-sizing: border-box;
+      z-index: 10;
+      animation: fadeIn 1.5s ease;
+    }
+
+    /* 🩷 Cuộn nhẹ nhàng pastel */
+    .letter-full p {
+      font-family: 'Pacifico', cursive;
+      color: #ff7fa5;
+      font-size: 20px;
+      max-width: 1200px;
+      line-height: 1.9;
+      text-align: left;
+      white-space: pre-line;
+      background: #fff0f6;
+      padding: 30px 40px;
+      border-radius: 20px;
+      box-shadow: 0 6px 15px rgba(255, 182, 193, 0.4);
+      max-height: 380px;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+    }
+
+    .letter-full p::-webkit-scrollbar {
+      width: 8px;
+    }
+    .letter-full p::-webkit-scrollbar-thumb {
+      background-color: #ffcce0;
+      border-radius: 10px;
+    }
+    .letter-full p::-webkit-scrollbar-track {
+      background-color: #ffe6f0;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .heart {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      font-size: 80px;
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 0;
+      animation: heartBoom 1s ease forwards;
+      z-index: 15;
+    }
+
+    @keyframes heartBoom {
+      0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+      30% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+      60% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+      100% { transform: translate(-50%, -200%) scale(0.8); opacity: 0; }
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 20;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+
+  <div class="password-container" id="passwordBox">
+    <h2>💗 Nhập mật khẩu để mở thư 💗</h2>
+    <input type="text" id="passwordInput" placeholder="Nhập mật khẩu nha~" />
+    <button onclick="checkPassword()">Gửi 💌</button>
+    <div class="message" id="message"></div>
+  </div>
+
+  <div class="envelope-container" id="envelopeContainer">
+    <div class="envelope" id="envelope">
+      <div class="flap"></div>
+    </div>
+    <div class="title">Nhấn để mở thư 💕</div>
+  </div>
+
+  <div class="letter-full" id="letterFull">
+    <p id="letterText"></p>
+  </div>
+
+  <script>
+  const confetti = document.getElementById("confetti");
+  const ctx = confetti.getContext("2d");
+  confetti.width = window.innerWidth;
+  confetti.height = window.innerHeight;
+
+  let particles = [];
+  function createConfetti() {
+    for (let i = 0; i < 150; i++) {
+      particles.push({
+        x: Math.random() * confetti.width,
+        y: Math.random() * confetti.height - confetti.height,
+        r: Math.random() * 6 + 2,
+        d: Math.random() * 1,
+        color: `hsl(${Math.random() * 50 + 330}, 80%, 70%)`,
+        tilt: Math.random() * 10 - 10
+      });
+    }
+  }
+
+  function drawConfetti() {
+    ctx.clearRect(0, 0, confetti.width, confetti.height);
+    for (let p of particles) {
+      ctx.beginPath();
+      ctx.fillStyle = p.color;
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    updateConfetti();
+    requestAnimationFrame(drawConfetti);
+  }
+
+  function updateConfetti() {
+    for (let p of particles) {
+      p.y += 2 + p.d;
+      if (p.y > confetti.height) p.y = -10;
+    }
+  }
+
+  function startConfetti() {
+    createConfetti();
+    drawConfetti();
+    setTimeout(() => (particles = []), 3000);
+  }
+
+  function checkPassword() {
+    const pass = document.getElementById("passwordInput").value;
+    const message = document.getElementById("message");
+    if (pass === "emyeuanh") {
+      message.innerHTML = '<div class="message-box">💖 Bạn đã nhập đúng mật khẩu, tôi cũng yêu bạn 💖</div>';
+      message.classList.add("popUpFly");
+      message.style.opacity = "1";
+      startConfetti();
+      setTimeout(() => {
+        document.getElementById("passwordBox").style.display = "none";
+        document.getElementById("envelopeContainer").style.display = "flex";
+      }, 3000);
+    } else {
+      message.textContent = "😢 Sai mật khẩu rồi nè~ Thử lại nha!";
+      message.style.opacity = "1";
+    }
+  }
+
+  const envelope = document.getElementById('envelope');
+  const letterFull = document.getElementById('letterFull');
+  const letterText = document.getElementById('letterText');
+  const textContent = `💌 Gửi đến em – người anh muốn cùng chia sẻ một buổi tối thật đẹp 🌙
+
+Anh muốn mời em tham dự một bữa tối nhỏ xinh cùng anh tại Pizza 4P’s – nơi có không gian ấm cúng và những món ăn mà anh tin là em sẽ thích 🍕✨
+
+📍 Địa điểm: Pizza 4P’s – L4-03, L4-04, Tầng 4, 242 Đ. Kha Vạn Cân, Thủ Đức, TP. Hồ Chí Minh
+📅 Ngày tháng: 12/11/2025
+⏰ Thời gian bắt đầu: 19h30
+🚗 Anh sẽ qua đón em lúc: 19h
+
+👗 Dress code: Trắng – Đen
+(Gợi ý nhỏ: anh sẽ mặc quần âu đen và áo sơ mi trắng 🤍🖤, để hai đứa mình thật ton-sur-ton)
+
+Anh mong rằng em sẽ sẵn sàng cùng anh dùng bữa tối tại nơi này – một buổi tối nhẹ nhàng, ấm áp và chỉ có hai ta 🌹
+
+Chờ tin từ em nhé 💭
+—
+Anh`;
+
+  function showHearts() {
+    for (let i = 0; i < 10; i++) {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = "💖";
+      document.body.appendChild(heart);
+      const offsetX = (Math.random() - 0.5) * 200;
+      const offsetY = (Math.random() - 0.5) * 100;
+      heart.style.left = `calc(50% + ${offsetX}px)`;
+      heart.style.top = `calc(50% + ${offsetY}px)`;
+      heart.style.fontSize = `${60 + Math.random() * 30}px`;
+      heart.style.animationDelay = `${Math.random() * 0.3}s`;
+      setTimeout(() => heart.remove(), 1200);
+    }
+  }
+
+  envelope.addEventListener('click', () => {
+    showHearts();
+    envelope.classList.add('open');
+    setTimeout(() => {
+      document.getElementById("envelopeContainer").style.display = "none";
+      letterFull.style.display = "flex";
+
+      letterText.textContent = "";
+      let i = 0;
+      function typeEffect() {
+        if (i < textContent.length) {
+          letterText.textContent += textContent.charAt(i);
+          i++;
+          setTimeout(typeEffect, 40);
+        }
+      }
+      setTimeout(typeEffect, 500);
+    }, 1000);
+  });
+  </script>
+</body>
+</html>
